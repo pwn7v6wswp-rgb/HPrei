@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARKITERA | 空間に物語を、暮らしに芸術を。</title>
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ========== Base ========== */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Serif JP', serif;
+    color: #1a1a1a;
+    background: #f7f5f0;
+    line-height: 1.8;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ========== Header ========== */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    padding: 25px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.5s ease;
+  }
+  header.scrolled {
+    background: rgba(247, 245, 240, 0.95);
+    padding: 15px 60px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+    backdrop-filter: blur(10px);
+  }
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    letter-spacing: 6px;
+    font-weight: 500;
+    color: #fff;
+    transition: color 0.5s ease;
+  }
+  header.scrolled .logo { color: #1a1a1a; }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 40px;
+  }
+  nav a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #fff;
+    text-transform: uppercase;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.5s ease;
+  }
+  header.scrolled nav a { color: #1a1a1a; }
+  nav a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1px;
+    background: currentColor;
+    transition: width 0.4s ease;
+  }
+  nav a:hover::after { width: 100%; }
+
+  /* ========== Hero ========== */
+  .hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.55)),
+                url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=2000&q=80') center/cover fixed no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-content {
+    max-width: 900px;
+    padding: 0 30px;
+    opacity: 0;
+    transform: translateY(40px);
+    animation: heroFade 1.8s ease forwards 0.5s;
+  }
+  @keyframes heroFade {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    letter-spacing: 8px;
+    margin-bottom: 30px;
+    opacity: 0.9;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    letter-spacing: 4px;
+    line-height: 1.2;
+    margin-bottom: 30px;
+  }
+  .hero p {
+    font-size: 16px;
+    letter-spacing: 3px;
+    font-weight: 300;
+    margin-bottom: 50px;
+  }
+  .hero-btn {
+    display: inline-block;
+    padding: 18px 50px;
+    border: 1px solid #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+    color: #fff;
+  }
+  .hero-btn:hover {
+    background: #fff;
+    color: #1a1a1a;
+    letter-spacing: 6px;
+  }
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    animation: bounce 2.5s infinite;
+  }
+  .scroll-indicator::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 50px;
+    background: #fff;
+    margin: 15px auto 0;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1;}
+    50% { transform: translateX(-50%) translateY(10px); opacity: 0.5;}
+  }
+
+  /* ========== Sections common ========== */
+  section { padding: 140px 60px; }
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    color: #a08c5f;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: 3px;
+    margin-bottom: 60px;
+    line-height: 1.3;
+  }
+
+  /* Scroll Animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(60px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-80px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .reveal-left.active { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(80px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .reveal-right.active { opacity: 1; transform: translateX(0); }
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 1.4s ease, transform 1.4s ease;
+  }
+  .reveal-scale.active { opacity: 1; transform: scale(1); }
+
+  /* ========== About ========== */
+  .about {
+    background: #f7f5f0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-image {
+    height: 600px;
+    background: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    position: relative;
+  }
+  .about-image::after {
+    content: 'EST. 2008';
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    background: #1a1a1a;
+    color: #fff;
+    padding: 30px 40px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    letter-spacing: 5px;
+  }
+  .about-text p {
+    margin-bottom: 25px;
+    font-size: 15px;
+    color: #444;
+  }
+  .about-text .signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: #a08c5f;
+    margin-top: 40px;
+  }
+
+  /* ========== Philosophy ========== */
+  .philosophy {
+    background: linear-gradient(rgba(26,26,26,0.75), rgba(26,26,26,0.75)),
+                url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80') center/cover fixed no-repeat;
+    color: #fff;
+    text-align: center;
+  }
+  .philosophy .section-label { color: #d4b87a; }
+  .philosophy-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    max-width: 1000px;
+    margin: 0 auto 50px;
+    letter-spacing: 2px;
+  }
+  .philosophy-quote::before,
+  .philosophy-quote::after {
+    content: '—';
+    display: block;
+    color: #d4b87a;
+    margin: 20px auto;
+  }
+  .philosophy-author {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+  }
+
+  /* ========== Works ========== */
+  .works { background: #fff; }
+  .works-header {
+    text-align: center;
+    margin-bottom: 80px;
+  }
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+  .work-card {
+    position: relative;
+    overflow: hidden;
+    height: 450px;
+    cursor: pointer;
+  }
+  .work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.2s ease;
+  }
+  .work-card:hover img { transform: scale(1.1); }
+  .work-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px 30px;
+    color: #fff;
+    opacity: 1;
+    transition: all 0.5s ease;
+  }
+  .work-card:hover .work-overlay { background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.3) 100%); }
+  .work-overlay .cat {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #d4b87a;
+    margin-bottom: 10px;
+  }
+  .work-overlay h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .work-overlay .loc {
+    font-size: 12px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+  }
+
+  /* ========== Services ========== */
+  .services {
+    background: #f7f5f0;
+    text-align: center;
+  }
+  .services-header { margin-bottom: 80px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+  }
+  .service-item {
+    padding: 50px 30px;
+    background: #fff;
+    transition: all 0.5s ease;
+    border: 1px solid #ebe7dd;
+  }
+  .service-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+  }
+  .service-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
+    color: #a08c5f;
+    font-weight: 300;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+  .service-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  .service-item p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.9;
+  }
+
+  /* ========== Stats ========== */
+  .stats {
+    background: linear-gradient(rgba(26,26,26,0.8), rgba(26,26,26,0.8)),
+                url('https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=2000&q=80') center/cover fixed no-repeat;
+    color: #fff;
+    padding: 120px 60px;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    text-align: center;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 70px;
+    font-weight: 300;
+    color: #d4b87a;
+    line-height: 1;
+    margin-bottom: 15px;
+  }
+  .stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ========== Contact ========== */
+  .contact {
+    background: #1a1a1a;
+    color: #fff;
+    text-align: center;
+  }
+  .contact h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+    line-height: 1.3;
+  }
+  .contact p {
+    font-size: 15px;
+    letter-spacing: 2px;
+    max-width: 700px;
+    margin: 0 auto 50px;
+    color: #ccc;
+  }
+  .contact-btn {
+    display: inline-block;
+    padding: 22px 70px;
+    background: #d4b87a;
+    color: #1a1a1a;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    transition: all 0.4s ease;
+  }
+  .contact-btn:hover {
+    background: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 20px 40px rgba(212,184,122,0.3);
+  }
+
+  /* ========== Footer ========== */
+  footer {
+    background: #111;
+    color: #888;
+    padding: 60px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+  footer .flogo {
+    font-family: 'Cormorant Garamond', serif;
+    color: #fff;
+    font-size: 24px;
+    letter-spacing: 6px;
+    margin-bottom: 20px;
+  }
+
+  /* ========== Mobile ========== */
+  @media (max-width: 900px) {
+    header { padding: 20px 25px; }
+    header.scrolled { padding: 15px 25px; }
+    nav ul { gap: 18px; }
+    nav a { font-size: 11px; letter-spacing: 1px; }
+    section { padding: 90px 25px; }
+    .about { grid-template-columns: 1fr; gap: 60px; }
+    .about-image { height: 400px; }
+    .about-image::after { right: 20px; bottom: -20px; padding: 20px 25px; font-size: 16px; }
+    .works-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; gap: 30px; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 50px 20px; }
+    .stat-num { font-size: 50px; }
+    .hero { background-attachment: scroll; }
+    .philosophy { background-attachment: scroll; }
+    .stats { background-attachment: scroll; }
+  }
+  @media (max-width: 600px) {
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header id="site-header">
+  <div class="logo">ARKITERA</div>
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#works">Works</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-sub">ARCHITECTURE & DESIGN STUDIO</div>
+    <h1>空間に物語を、<br>暮らしに芸術を。</h1>
+    <p>Designing timeless spaces since 2008</p>
+    <a href="#works" class="hero-btn">Discover Our Works</a>
+  </div>
+  <div class="scroll-indicator">SCROLL</div>
+</section>
+
+<!-- About -->
+<section class="about" id="about">
+  <div class="about-image reveal-left"></div>
+  <div class="about-text reveal-right">
+    <div class="section-label">About Us</div>
+    <h2 class="section-title">建築は、<br>人生を映す鏡。</h2>
+    <p>ARKITERA(アーキテラ)は、2008年に東京で創業した建築設計事務所です。私たちは「建築は単なる箱ではなく、人々の人生そのものを映し出す鏡である」という信念のもと、住宅から商業施設まで、あらゆるスケールのプロジェクトに真摯に向き合ってきました。</p>
+    <p>素材の質感、光の入り方、風の通り道——すべての細部に意味を込め、その場所にしかない唯一無二の空間を生み出します。クライアント一人ひとりの物語に耳を傾け、それを形にすることが、私たちの誇りです。</p>
+    <div class="signature">— 代表建築家 渡辺 玲一</div>
+  </div>
+</section>
+
+<!-- Philosophy -->
+<section class="philosophy">
+  <div class="reveal-scale">
+    <div class="section-label">Our Philosophy</div>
+    <div class="philosophy-quote">
+      建築とは、時を超えて<br>
+      人の心に寄り添う「静かな詩」である。
+    </div>
+    <div class="philosophy-author">ARKITERA DESIGN MANIFESTO</div>
+  </div>
+</section>
+
+<!-- Works -->
+<section class="works" id="works">
+  <div class="works-header reveal">
+    <div class="section-label">Selected Works</div>
+    <h2 class="section-title">Our Projects</h2>
+  </div>
+  <div class="works-grid">
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=900&q=80" alt="House of Light">
+      <div class="work-overlay">
+        <div class="cat">RESIDENCE / 2024</div>
+        <h3>House of Light</h3>
+        <div class="loc">Karuizawa, Nagano</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" alt="Minimal Atelier">
+      <div class="work-overlay">
+        <div class="cat">ATELIER / 2023</div>
+        <h3>Minimal Atelier</h3>
+        <div class="loc">Kyoto, Japan</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Ocean View Villa">
+      <div class="work-overlay">
+        <div class="cat">VILLA / 2023</div>
+        <h3>Ocean View Villa</h3>
+        <div class="loc">Atami, Shizuoka</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=900&q=80" alt="Urban Cube">
+      <div class="work-overlay">
+        <div class="cat">OFFICE / 2022</div>
+        <h3>Urban Cube</h3>
+        <div class="loc">Shibuya, Tokyo</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80" alt="Forest Pavilion">
+      <div class="work-overlay">
+        <div class="cat">PAVILION / 2022</div>
+        <h3>Forest Pavilion</h3>
+        <div class="loc">Hakuba, Nagano</div>
+      </div>
+    </div>
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Concrete Poetry">
+      <div class="work-overlay">
+        <div class="cat">RESIDENCE / 2021</div>
+        <h3>Concrete Poetry</h3>
+        <div class="loc">Setagaya, Tokyo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div class="section-label">What We Do</div>
+    <h2 class="section-title">Our Services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-item reveal">
+      <div class="service-num">01</div>
+      <h3>Architecture</h3>
+      <p>住宅、別荘、商業施設まで、規模を問わずクライアントの想いを形にする建築設計を行います。土地の特性を読み解き、最適な解を提案します。</p>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">02</div>
+      <h3>Interior</h3>
+      <p>素材、照明、家具に至るまで、空間全体を一つの芸術として設計。日常を豊かにする上質なインテリアデザインをお届けします。</p>
+    </div>
+    <div class="service-item reveal">
+      <div class="service-num">03</div>
+      <h3>Renovation</h3>
+      <p>古い建物に新しい命を吹き込むリノベーション。歴史を尊重しながら、現代の暮らしに調和する空間へと再生させます。</p>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="reveal">
+      <div class="stat-num" data-target="180">0</div>
+      <div class="stat-label">Projects</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num" data-target="17">0</div>
+      <div class="stat-label">Years</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num" data-target="24">0</div>
+      <div class="stat-label">Awards</div>
+    </div>
+    <div class="reveal">
+      <div class="stat-num" data-target="98">0</div>
+      <div class="stat-label">Satisfaction %</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+  <div class="reveal">
+    <div class="section-label" style="color:#d4b87a;">Get in Touch</div>
+    <h2>あなたの物語を、<br>建築という形に。</h2>
+    <p>住宅・別荘・商業施設・リノベーションのご相談は、まずお気軽にお問い合わせください。初回相談は無料です。</p>
+    <a href="mailto:contact@arkitera.example" class="contact-btn">Contact Us</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="flogo">ARKITERA</div>
+  <div>〒150-0001 東京都渋谷区神宮前 1-2-3  /  TEL 03-1234-5678</div>
+  <div style="margin-top:20px; opacity:0.6;">© 2026 ARKITERA Architecture & Design. All Rights Reserved.</div>
+</footer>
+
+<script>
+  /* ===== Header scroll effect ===== */
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 80) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  });
+
+  /* ===== Scroll Reveal Animation (IntersectionObserver) ===== */
+  const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        // 少し遅延させて連続演出
+        setTimeout(() => {
+          entry.target.classList.add('active');
+        }, idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealElements.forEach(el => observer.observe(el));
+
+  /* ===== Count-up animation for stats ===== */
+  const statNums = document.querySelectorAll('.stat-num');
+  const statObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = +el.getAttribute('data-target');
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 60));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = current;
+          }
+        }, 25);
+        statObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  statNums.forEach(el => statObserver.observe(el));
+
+  /* ===== Smooth anchor (with header offset) ===== */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) {
+        e.preventDefault();
+        const target = document.querySelector(id);
+        if (target) {
+          window.scrollTo({
+            top: target.offsetTop - 60,
+            behavior: 'smooth'
+          });
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>
